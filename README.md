@@ -1,10 +1,12 @@
 # ShopSphere – E-Commerce Data Integration
 
-\<p align="center">   \<strong>Unified E-Commerce Order and Customer Data Platform\</strong> \</p>
+<p align="center">
+  <strong>Unified E-Commerce Order and Customer Data Platform</strong>
+</p>
 
 ## Project Overview
 
-ShopSphere is an E-Commerce Data Integration project developed as part of the HCL Hackathon. The project focuses on integrating customer, product, order, payment, and delivery datasets from multiple sources into a centralized MySQL database.
+ShopSphere is an E-Commerce Data Integration project focused on integrating customer, product, order, payment, and delivery datasets from multiple sources into a centralized MySQL database.
 
 The integrated data is used for SQL-based business analysis, revenue analysis, data reconciliation, and reporting.
 
@@ -20,20 +22,18 @@ The integrated data is used for SQL-based business analysis, revenue analysis, d
 
 ## Technology Stack
 
-| Technology      | Purpose                                  |
-| --------------- | ---------------------------------------- |
-| Python          | CSV data ingestion and automation        |
-| MySQL           | Centralized database                     |
-| SQL             | Business analysis and reconciliation     |
-| mysql.connector | Python-MySQL connectivity                |
-| CSV             | Input datasets                           |
-| MySQL Workbench | Database management and query execution  |
-| Git & GitHub    | Version control and collaboration        |
-| Power BI        | Planned downstream dashboard development |
+| Technology      | Purpose |
+| --------------- | ------- |
+| Python | CSV data ingestion and automation |
+| MySQL | Centralized database |
+| SQL | Business analysis and reconciliation |
+| mysql.connector | Python-MySQL connectivity |
+| CSV | Input datasets |
+| MySQL Workbench | Database management and query execution |
+| Git & GitHub | Version control and collaboration |
+| Power BI | Planned downstream dashboard development |
 
 ## Project Architecture
-
-The project follows this workflow:
 
 ```text
 Multiple E-Commerce Data Sources
@@ -66,32 +66,32 @@ Multiple E-Commerce Data Sources
 
 ## Database Design
 
-Database Name: `ShopSphere_Ecommerce_DB`
+**Database Name:** `ShopSphere_Ecommerce_DB`
 
 Six tables were created:
 
-| Table       | Description                                          |
-| ----------- | ---------------------------------------------------- |
-| Customers   | Customer details and registration information        |
-| Products    | Product names, categories, brands, prices, and stock |
-| Orders      | Unified order information from different channels    |
-| Order_Items | Product-level order details                          |
-| Payments    | Payment transactions and statuses                    |
-| Deliveries  | Courier and delivery information                     |
+| Table | Description |
+|---|---|
+| Customers | Customer details and registration information |
+| Products | Product names, categories, brands, prices, and stock |
+| Orders | Unified order information from different channels |
+| Order_Items | Product-level order details |
+| Payments | Payment transactions and statuses |
+| Deliveries | Courier and delivery information |
 
 ## Dataset Summary
 
 A total of **315 records** were successfully imported into the database.
 
-| Dataset     | Records |
-| ----------- | ------: |
-| Customers   |      25 |
-| Products    |      12 |
-| Orders      |      70 |
-| Order_Items |      70 |
-| Payments    |      69 |
-| Deliveries  |      69 |
-| **Total**   | **315** |
+| Dataset | Records |
+|---|---:|
+| Customers | 25 |
+| Products | 12 |
+| Orders | 70 |
+| Order_Items | 70 |
+| Payments | 69 |
+| Deliveries | 69 |
+| **Total** | **315** |
 
 ## Python Data Ingestion
 
@@ -134,14 +134,14 @@ Each script connects to MySQL, reads its corresponding CSV dataset, and inserts 
 
 Six reconciliation checks were performed across Orders, Payments, and Deliveries.
 
-| No. | Reconciliation Check                                 |
-| --- | ---------------------------------------------------- |
-| 1   | Orders without payment records                       |
-| 2   | Payments without matching orders                     |
-| 3   | Order and payment amount mismatches                  |
-| 4   | Cancelled orders with successful payments            |
-| 5   | Paid orders missing delivery records                 |
-| 6   | Delivered shipments associated with cancelled orders |
+| No. | Reconciliation Check |
+|---|---|
+| 1 | Orders without payment records |
+| 2 | Payments without matching orders |
+| 3 | Order and payment amount mismatches |
+| 4 | Cancelled orders with successful payments |
+| 5 | Paid orders missing delivery records |
+| 6 | Delivered shipments associated with cancelled orders |
 
 ### Key Data Quality Findings
 
@@ -158,13 +158,13 @@ These findings were documented for further source-system verification.
 
 Verified monthly order revenue results:
 
-| Month         | Orders |       Revenue |
-| ------------- | -----: | ------------: |
-| January 2026  |     16 |     ₹2,07,363 |
-| February 2026 |     16 |     ₹1,35,065 |
-| March 2026    |     16 |     ₹1,64,766 |
-| April 2026    |      1 |        ₹5,998 |
-| **Total**     | **49** | **₹5,13,192** |
+| Month | Orders | Revenue |
+|---|---:|---:|
+| January 2026 | 16 | ₹2,07,363 |
+| February 2026 | 16 | ₹1,35,065 |
+| March 2026 | 16 | ₹1,64,766 |
+| April 2026 | 1 | ₹5,998 |
+| **Total** | **49** | **₹5,13,192** |
 
 *Note: Revenue represents order value from the Orders table, excluding cancelled and returned orders. It is not independently verified collected payment revenue.*
 
@@ -224,14 +224,14 @@ My responsibilities included:
 
 ## Challenges and Solutions
 
-| Challenge                           | Solution                                            |
-| ----------------------------------- | --------------------------------------------------- |
-| MySQL Workbench CSV import issues   | Used Python with mysql.connector                    |
-| Different CSV dataset structures    | Created separate import scripts                     |
-| Dates stored as VARCHAR             | Used STR_TO_DATE() for date analysis                |
-| Missing payment records             | Applied SQL reconciliation queries                  |
-| Payment amount mismatches           | Compared orders with aggregated successful payments |
-| Order and delivery status conflicts | Used SQL joins to identify inconsistent records     |
+| Challenge | Solution |
+|---|---|
+| MySQL Workbench CSV import issues | Used Python with mysql.connector |
+| Different CSV dataset structures | Created separate import scripts |
+| Dates stored as VARCHAR | Used STR_TO_DATE() for date analysis |
+| Missing payment records | Applied SQL reconciliation queries |
+| Payment amount mismatches | Compared orders with aggregated successful payments |
+| Order and delivery status conflicts | Used SQL joins to identify inconsistent records |
 
 ## Future Enhancements
 
@@ -252,19 +252,6 @@ My responsibilities included:
 - Data reconciliation and quality investigation.
 - Collaborative development using Git and GitHub.
 
-## Project Information
-
-| Detail                  | Information                            |
-| ----------------------- | -------------------------------------- |
-| Project                 | ShopSphere E-Commerce Data Integration |
-| Hackathon               | HCL Hackathon                          |
-| Contributor             | Yedoti Premchand                       |
-| Role                    | SQL & Reconciliation Engineer          |
-| Database                | MySQL                                  |
-| Records Integrated      | 315                                    |
-| Business Analysis Areas | 15                                     |
-| Reconciliation Checks   | 6                                      |
-
 ---
 
-**Developed as part of the HCL Hackathon – Day 03 E-Commerce Data Integration Challenge.**
+**ShopSphere – E-Commerce Data Integration**
